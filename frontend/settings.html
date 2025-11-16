@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MentoLab · Settings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script defer src="js/api.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/settings.js"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">MENTOLAB</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="curriculum.html">Curriculum</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <div class="auth-buttons">
+        <button class="btn-outline" data-auth-mode data-label="Sign In">Sign In</button>
+        <button class="btn" data-auth-mode data-label="Sign Up">Sign Up</button>
+        <button class="btn-outline" data-signout>Sign Out</button>
+      </div>
+      <a class="user-pill" data-user-pill href="profile.html">Guest</a>
+      <span class="badge" data-health>Checking backend…</span>
+    </nav>
+
+    <section class="section grid">
+      <div class="card" data-animate>
+        <h2>Appearance</h2>
+        <label class="control-group">
+          <span>Theme</span>
+          <select data-theme-toggle>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+        <label class="control-group">
+          <span>Accent</span>
+          <select data-accent-toggle>
+            <option value="mint">Mint Horizon</option>
+            <option value="sunset">Sunset Glow</option>
+            <option value="ocean">Ocean Pulse</option>
+          </select>
+        </label>
+        <label class="control-group">
+          <span>Font Size</span>
+          <input type="range" min="0.9" max="1.2" step="0.05" data-font-slider />
+        </label>
+        <label class="control-group">
+          <span>Motion</span>
+          <select data-motion-toggle>
+            <option value="default">Default</option>
+            <option value="reduced">Reduce Motion</option>
+          </select>
+        </label>
+        <button class="btn-outline" data-reset-preferences>Reset Preferences</button>
+      </div>
+      <div class="card" data-animate>
+        <h2>Preview</h2>
+        <p class="badge">Live Theme</p>
+        <p>Adjust settings to preview your personalized MentoLab interface.</p>
+        <div class="card" style="margin-top:1rem;">
+          <p class="badge">Preview Card</p>
+          <p>This card updates with your accent, theme, and font changes instantly.</p>
+          <button class="btn">Preview Button</button>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

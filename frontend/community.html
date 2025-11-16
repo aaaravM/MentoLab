@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MentoLab · Community</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script defer src="js/api.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/main.js"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">MENTOLAB</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="curriculum.html">Curriculum</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <div class="auth-buttons">
+        <button class="btn-outline" data-auth-mode data-label="Sign In">Sign In</button>
+        <button class="btn" data-auth-mode data-label="Sign Up">Sign Up</button>
+        <button class="btn-outline" data-signout>Sign Out</button>
+      </div>
+      <a class="user-pill" data-user-pill href="profile.html">Guest</a>
+      <span class="badge" data-health>Checking backend…</span>
+    </nav>
+
+    <section class="section grid">
+      <div class="card" data-animate>
+        <p class="badge">Daily Shift Report</p>
+        <div data-community-report>
+          <p>Generating daily insights…</p>
+        </div>
+      </div>
+      <div class="card" data-animate>
+        <p class="badge">Live Activity</p>
+        <div class="feed" data-feed>
+          <p>Listening for lab activity…</p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

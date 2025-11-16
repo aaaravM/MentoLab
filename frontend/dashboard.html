@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MentoLab · Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="js/api.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/visualizations.js"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">MENTOLAB</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="curriculum.html">Curriculum</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <div class="auth-buttons">
+        <button class="btn-outline" data-auth-mode data-label="Sign In">Sign In</button>
+        <button class="btn" data-auth-mode data-label="Sign Up">Sign Up</button>
+        <button class="btn-outline" data-signout>Sign Out</button>
+      </div>
+      <a class="user-pill" data-user-pill href="profile.html">Guest</a>
+      <span class="badge" data-health>Checking backend…</span>
+    </nav>
+
+    <section>
+      <div class="grid grid-3">
+        <div class="card" data-animate>
+          <p class="badge">Fingerprint</p>
+          <canvas id="fingerprint-chart"></canvas>
+        </div>
+        <div class="card" data-animate>
+          <p class="badge">Suggested Next Track</p>
+          <div data-next-track>Finish a track to unlock predictions.</div>
+        </div>
+        <div class="card" data-animate>
+          <p class="badge">Snapshot</p>
+          <div data-profile>Loading…</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card" data-animate>
+        <p class="badge">LLM Personalized Track</p>
+        <div data-llm-track>
+          Finish or skip a track to unlock a personalized sequel generated with FAISS + Mistral.
+        </div>
+        <div class="llm-actions">
+          <button class="btn" data-refresh-llm disabled>Generate Personalized Track</button>
+          <small class="note">Available after you finish or skip a track.</small>
+        </div>
+        <div class="llm-actions">
+          <button class="btn-outline is-disabled" type="button" data-select-llm disabled>Select Track</button>
+          <a class="btn-outline" href="lab.html" target="_blank" rel="noopener">Open Lab Sandbox</a>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const nextTrack = document.querySelector("[data-next-track]");
+        const llmTrack = document.querySelector("[data-llm-track]");
+        const refreshBtn = document.querySelector("[data-refresh-llm]");
+        const selectBtn = document.querySelector("[data-select-llm]");
+        let lastTrackId = null;
+        toggleSelectButton(false);
+
+        const renderPersonalizedTrack = (data) => {
+          if (!llmTrack || !data) return;
+          const track = data.track;
+          const lessons = (track.lessons || [])
+            .slice(0, 3)
+            .map((lesson) => `<li>${lesson.title} — ${lesson.challenge_focus || "Custom lab"}</li>`)
+            .join("");
+          const questions = (track.questions || [])
+            .slice(0, 2)
+            .map((q) => `<li>${q.prompt}</li>`)
+            .join("");
+          llmTrack.innerHTML = `
+            <strong>${track.title}</strong>
+            <p>${track.description}</p>
+            <p class="badge subtle">Generated ${data.generated_at}</p>
+            <p><strong>Launchpad Lessons</strong></p>
+            <ul>${lessons || "<li>Ready when you are.</li>"}</ul>
+            <p><strong>Code Questions</strong></p>
+            <ul>${questions || "<li>LLM awaiting more telemetry.</li>"}</ul>
+          `;
+        };
+
+        async function loadPersonalizedTrack() {
+          if (!llmTrack) return;
+          try {
+            const data = await ApiClient.personalizedTrack();
+            renderPersonalizedTrack(data);
+            toggleSelectButton(true);
+          } catch (err) {
+            llmTrack.innerHTML = `<p>${err.message || "Personalized track not available yet."}</p>`;
+            toggleSelectButton(false);
+          }
+        }
+
+        async function initProfile() {
+          try {
+            const profile = await ApiClient.profile();
+            const lastTrack = profile.tracks[profile.tracks.length - 1];
+            lastTrackId = lastTrack?.track_id || null;
+            if (!lastTrackId) {
+              nextTrack.textContent = "Complete your first track to unlock predictions.";
+              refreshBtn.disabled = true;
+              toggleSelectButton(false);
+            } else {
+              const suggestion = await ApiClient.nextTrack(lastTrackId);
+              nextTrack.innerHTML = `
+                <strong>${suggestion.track.title}</strong>
+                <p>${suggestion.reason}</p>
+              `;
+              refreshBtn.disabled = false;
+            }
+            await loadPersonalizedTrack();
+          } catch (err) {
+            nextTrack.textContent = err.message;
+          }
+        }
+
+          refreshBtn?.addEventListener("click", async () => {
+            if (!lastTrackId) {
+              llmTrack.innerHTML = "<p>Finish at least one track before requesting personalization.</p>";
+              return;
+            }
+            refreshBtn.disabled = true;
+            refreshBtn.textContent = "Generating…";
+            llmTrack.innerHTML = "<p>Generating with FAISS + Mistral…</p>";
+          try {
+            const data = await ApiClient.generatePersonalizedTrack(lastTrackId);
+            renderPersonalizedTrack(data);
+            toggleSelectButton(true);
+          } catch (err) {
+            llmTrack.innerHTML = `<p>${err.message}</p>`;
+          } finally {
+            refreshBtn.disabled = false;
+            refreshBtn.textContent = "Generate Personalized Track";
+          }
+        });
+
+        selectBtn?.addEventListener("click", () => {
+          if (selectBtn.disabled) return;
+          window.location.href = "personalized.html";
+        });
+
+        function toggleSelectButton(enabled) {
+          if (!selectBtn) return;
+          selectBtn.disabled = !enabled;
+          selectBtn.classList.toggle("is-disabled", !enabled);
+        }
+
+        await initProfile();
+      });
+    </script>
+  </body>
+</html>
+        <div class="llm-actions">
+          <button class="btn-outline is-disabled" type="button" data-select-llm disabled>Select Track</button>
+          <a class="btn-outline" href="lab.html" target="_blank" rel="noopener">Open Lab Sandbox</a>
+        </div>

@@ -1,0 +1,5 @@
+# Environment & model artifacts
+ml/
+*.pt
+*.faiss
+*.json

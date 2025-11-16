@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MentoLab · Personalized Track</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script defer src="js/api.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/personalized.js"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">MENTOLAB</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="personalized.html" class="active">Personalized</a>
+        <a href="curriculum.html">Curriculum</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <div class="auth-buttons">
+        <button class="btn-outline" data-auth-mode data-label="Sign In">Sign In</button>
+        <button class="btn" data-auth-mode data-label="Sign Up">Sign Up</button>
+        <button class="btn-outline" data-signout>Sign Out</button>
+      </div>
+      <a class="user-pill" data-user-pill href="profile.html">Guest</a>
+      <span class="badge" data-health>Checking backend…</span>
+    </nav>
+
+    <section>
+      <div class="card" data-animate>
+        <p class="badge">Generated Personalized Tracks</p>
+        <div class="track-grid" data-track-grid>
+          <p>Loading personalized tracks…</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card" data-animate data-hero>
+        <p>Select a track to view its personalized lessons.</p>
+      </div>
+      <p data-track-status class="badge" data-animate></p>
+    </section>
+
+    <section class="lesson-layout">
+      <div class="card" data-animate>
+        <p class="badge">Lessons</p>
+        <div class="lesson-list" data-lesson-list>
+          <p>Select a personalized track above.</p>
+        </div>
+      </div>
+      <div class="card" data-animate data-lesson-content>
+        <p>Select a personalized lesson to view the summary.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="card" data-animate data-question-panel>
+        <p class="badge">Lesson Challenge</p>
+        <p>Select a personalized track to unlock questions.</p>
+      </div>
+    </section>
+  </body>
+</html>

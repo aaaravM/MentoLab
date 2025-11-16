@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MentoLab · Curriculum Tracks</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script defer src="js/api.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/main.js"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">MENTOLAB</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="curriculum.html">Curriculum</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <div class="auth-buttons">
+        <button class="btn-outline" data-auth-mode data-label="Sign In">Sign In</button>
+        <button class="btn" data-auth-mode data-label="Sign Up">Sign Up</button>
+        <button class="btn-outline" data-signout>Sign Out</button>
+      </div>
+      <a class="user-pill" data-user-pill href="profile.html">Guest</a>
+      <span class="badge" data-health>Checking backend…</span>
+    </nav>
+
+    <section>
+      <div class="card" data-animate>
+        <p class="badge">Pick a Track</p>
+        <p>
+          Tap any track to view its 15 lessons, read the theory pages, and answer 20 questions. After each question, the ML planner learns more about how you solve problems.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="track-grid" data-track-grid data-animate>
+        <p>Loading tracks…</p>
+      </div>
+    </section>
+  </body>
+</html>

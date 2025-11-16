@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MentoLab · Unified Intelligence</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="js/api.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/visualizations.js"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">MENTOLAB</div>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="curriculum.html">Curriculum</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <div class="auth-buttons">
+        <button class="btn-outline" data-auth-mode data-label="Sign In">Sign In</button>
+        <button class="btn" data-auth-mode data-label="Sign Up">Sign Up</button>
+        <button class="btn-outline" data-signout>Sign Out</button>
+      </div>
+      <a class="user-pill" data-user-pill href="profile.html">Guest</a>
+      <span class="badge" data-health>Checking backend…</span>
+    </nav>
+
+    <section class="hero">
+      <div class="card" data-animate>
+        <p class="badge">Mentor Philosophy</p>
+        <h1>Start together. Let your code shape what comes next.</h1>
+        <p>
+          Every learner begins with the same invited tracks: Python, RL, RAG, Agentic AI, Neural Networks. After 20 real questions, the adaptive engine predicts the next best track based on how you actually solve things.
+        </p>
+      </div>
+      <div class="card" data-animate>
+        <p class="badge">Current Fingerprint</p>
+        <canvas id="fingerprint-chart"></canvas>
+      </div>
+    </section>
+
+    <section class="hero-title-block" data-animate>
+      <h1>Connecting different brains with teaching about an artificial one</h1>
+      <p>
+        This is the living banner of AI Mentor Lab: experimentation telemetry, Jupyter rituals, reward tweaks, and reflection prompts fuse into a single adaptive storyline that every learner can plug into.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="card hero-tagline" data-animate>
+        <h2>Adaptive flow across labs, whiteboards, and notebooks</h2>
+        <p>
+          MentoLab unites analysts, tinkerers, dreamers, and planners by letting them co-create a living AI curriculum that mirrors how they actually experiment.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid grid-3">
+        <div class="card" data-animate>
+          <p class="badge">Track Progress</p>
+          <div data-profile>Sign in to see your lessons.</div>
+        </div>
+        <div class="card" data-animate>
+          <p class="badge">Global Insights</p>
+          <div data-insights>Waiting for learners…</div>
+        </div>
+        <div class="card" data-animate>
+          <p class="badge">Community Feed</p>
+          <div class="feed" data-feed><p>Loading…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal" data-auth-modal>
+      <div class="card">
+        <h2>Sign In</h2>
+        <form data-auth-form>
+          <label>Email</label>
+          <input type="email" name="email" required />
+          <button class="btn" type="submit">Continue</button>
+        </form>
+        <button class="btn-outline" data-auth-close>Close</button>
+      </div>
+    </div>
+  </body>
+</html>
