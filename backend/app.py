@@ -19,20 +19,12 @@ from utils.learner_tracking import LearnerTracker
 
 app = Flask(__name__)
 
-# Enhanced CORS configuration for production
-CORS(app, resources={r"/api/*": {
-    "origins": ["https://mentolab.netlify.app", "http://localhost:3000", "http://localhost:5173"],
-    "methods": ["GET", "POST", "OPTIONS"],
-    "allow_headers": ["Content-Type"],
-    "supports_credentials": False
+# Allow all origins for now (we'll restrict later if needed)
+CORS(app, resources={r"/*": {
+    "origins": "*",
+    "methods": ["GET", "POST", "OPTIONS", "PUT", "DELETE"],
+    "allow_headers": ["Content-Type", "Authorization"],
 }})
-
-@app.after_request
-def after_request(response):
-    response.headers.add('Access-Control-Allow-Origin', 'https://mentolab.netlify.app')
-    response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization')
-    response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
-    return response
 
 library = TrackLibrary()
 predictor = NextTrackPredictor(library, weights_path="ml/next_track_weights.json")
