@@ -1,5 +1,5 @@
 const ApiClient = (function () {
-  const BASE = "http://localhost:5000/api";
+  const BASE = "https://mentolab-production.up.railway.app/api";
   const headers = { "Content-Type": "application/json" };
 
   function uid() {
